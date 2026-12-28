@@ -1,9 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UPI Payment Test</title>
+    <meta name="referrer" content="no-referrer">
+    <meta name="robots" content="noindex,nofollow">
+    <title>iPay Payment Test</title>
 
     <style>
         * {
@@ -17,41 +20,34 @@
             align-items: center;
             justify-content: center;
             padding: 20px;
-
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
             background:
                 radial-gradient(circle at top left, #e0e7ff, transparent 40%),
                 radial-gradient(circle at bottom right, #ddd6fe, transparent 40%),
                 #f8fafc;
-
             color: #172033;
         }
 
         .card {
             width: 100%;
             max-width: 420px;
-            padding: 36px 30px 30px;
-
-            background: rgba(255, 255, 255, 0.92);
-            border: 1px solid rgba(255, 255, 255, 0.8);
+            padding: 30px;
+            background: white;
             border-radius: 24px;
+            box-shadow: 0 24px 60px rgba(30, 41, 59, 0.12);
+        }
 
-            box-shadow:
-                0 24px 60px rgba(30, 41, 59, 0.12),
-                0 4px 12px rgba(30, 41, 59, 0.06);
-
+        .header {
             text-align: center;
         }
 
         .badge {
             display: inline-block;
             padding: 7px 12px;
-            margin-bottom: 22px;
-
+            margin-bottom: 20px;
             border-radius: 999px;
             background: #eef2ff;
             color: #4f46e5;
-
             font-size: 12px;
             font-weight: 700;
             letter-spacing: 0.08em;
@@ -60,133 +56,428 @@
         .icon {
             width: 64px;
             height: 64px;
-
             display: flex;
             align-items: center;
             justify-content: center;
-
             margin: 0 auto 18px;
-
             background: linear-gradient(135deg, #6366f1, #8b5cf6);
             border-radius: 20px;
-
             color: white;
-            font-size: 30px;
-
-            box-shadow: 0 12px 30px rgba(99, 102, 241, 0.25);
+            font-size: 26px;
+            font-weight: 700;
         }
 
         h1 {
             margin: 0 0 10px;
-            font-size: 28px;
+            font-size: 26px;
             letter-spacing: -0.03em;
         }
 
-        .description {
-            margin: 0 auto 28px;
-            max-width: 310px;
-
+        p {
             color: #64748b;
-            font-size: 15px;
+            font-size: 14px;
             line-height: 1.55;
         }
 
-        .buttons {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #475569;
         }
 
-        .button {
+        input {
             width: 100%;
+            padding: 14px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            background: #f8fafc;
+            font-size: 16px;
+            color: #172033;
+        }
+
+        button, .button {
             display: block;
-
-            padding: 16px 20px;
-
-            border-radius: 14px;
-            text-decoration: none;
-
+            width: 100%;
+            padding: 14px;
+            margin-top: 14px;
+            border: 0;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
             font-size: 16px;
             font-weight: 650;
-
-            transition:
-                transform 0.15s ease,
-                box-shadow 0.15s ease,
-                background 0.15s ease;
-        }
-
-        .button:active {
-            transform: scale(0.98);
-        }
-
-        .primary {
-            color: white;
-            background: linear-gradient(135deg, #4f46e5, #7c3aed);
-
-            box-shadow: 0 10px 24px rgba(79, 70, 229, 0.25);
-        }
-
-        .primary:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 14px 28px rgba(79, 70, 229, 0.3);
+            text-decoration: none;
+            text-align: center;
+            cursor: pointer;
         }
 
         .secondary {
-            color: #334155;
-            background: #f1f5f9;
-            border: 1px solid #e2e8f0;
+            background: #eef2ff;
+            color: #4f46e5;
         }
 
-        .secondary:hover {
-            background: #e9eef5;
+        .details {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+        }
+
+        .details strong {
+            font-size: 20px;
+            overflow-wrap: anywhere;
+        }
+
+        .details button {
+            width: auto;
+            margin: 0;
+            padding: 9px 14px;
+            font-size: 14px;
+        }
+
+        .amount {
+            margin: 15px 0;
+            font-size: 36px;
+            font-weight: 750;
+            text-align: center;
+        }
+
+        .timer {
+            display: block;
+            margin: 15px auto;
+            padding: 10px;
+            border-radius: 12px;
+            background: #eef2ff;
+            color: #4f46e5;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .urgent {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .instructions {
+            margin-top: 22px;
+            padding: 16px;
+            border-radius: 12px;
+            background: #f8fafc;
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .instructions ol {
+            padding-left: 20px;
+            margin-bottom: 0;
+        }
+
+        .instructions li {
+            margin-bottom: 8px;
         }
 
         .footer {
-            margin-top: 24px;
-
+            margin-top: 20px;
+            text-align: center;
             color: #94a3b8;
             font-size: 12px;
+        }
+
+        .status {
+            text-align: center;
+            font-size: 13px;
+            color: #15803d;
+        }
+
+        [hidden] {
+            display: none !important;
         }
     </style>
 </head>
 
 <body>
 
-    <main class="card">
+<main class="card">
 
-        <div class="badge">UPI TEST</div>
+    <div class="header">
+        <div class="badge">IPAY · SRI LANKA</div>
+        <div class="icon">Rs</div>
+    </div>
 
-        <div class="icon">₹</div>
+    <!-- Payment link generator -->
 
-        <h1>Complete your payment</h1>
+    <section id="generator" hidden>
 
-        <p class="description">
-            Tap the button below to open a supported UPI payment app on your device.
+        <div class="header">
+            <h1>Prepare a payment test</h1>
+            <p>Enter the payment details to generate a link.</p>
+        </div>
+
+        <form id="paymentForm">
+
+            <label for="account">Recipient account number</label>
+            <input
+                id="account"
+                type="text"
+                inputmode="numeric"
+                pattern="[0-9]{1,32}"
+                placeholder="Paste bankAccountNumber"
+                autocomplete="off"
+                required
+            >
+
+            <label for="amount">Amount (LKR)</label>
+            <input
+                id="amount"
+                type="number"
+                value="1000"
+                min="0.01"
+                step="0.01"
+                required
+            >
+
+            <label for="elapsed">Seconds since transaction creation</label>
+            <input
+                id="elapsed"
+                type="number"
+                value="0"
+                min="0"
+                max="599"
+                step="1"
+                required
+            >
+
+            <button type="submit">Generate payment link</button>
+
+        </form>
+
+        <div id="result" hidden>
+
+            <label for="paymentLink">Payment link</label>
+            <input id="paymentLink" readonly>
+
+            <button
+                class="secondary"
+                onclick="copyValue(document.getElementById('paymentLink').value)"
+            >
+                Copy payment link
+            </button>
+
+            <a
+                id="openLink"
+                class="button"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Open payment page
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- Tester payment page -->
+
+    <section id="payment" hidden>
+
+        <div class="header">
+            <h1>Complete your payment</h1>
+        </div>
+
+        <div class="amount" id="displayAmount"></div>
+
+        <div class="timer" id="timer"></div>
+
+        <label>Recipient account number</label>
+
+        <div class="details">
+            <strong id="displayAccount"></strong>
+            <button class="secondary" id="copyAccount">Copy</button>
+        </div>
+
+        <label>Exact amount (LKR)</label>
+
+        <div class="details">
+            <strong id="exactAmount"></strong>
+            <button class="secondary" id="copyAmount">Copy</button>
+        </div>
+
+        <div class="instructions">
+
+            <strong>Payment instructions</strong>
+
+            <ol>
+                <li>Open the iPay application and verify the recipient details.</li>
+                <li>Transfer the exact amount to the specified account number.</li>
+                <li>Immediately provide the Transaction Reference to your testing contact.</li>
+            </ol>
+
+        </div>
+
+    </section>
+
+    <!-- Expired transaction -->
+
+    <section id="expired" class="header" hidden>
+
+        <h1>Payment link expired</h1>
+
+        <p>
+            Do not make a payment using this link.
+            Please request a new test transaction.
         </p>
 
-        <div class="buttons">
+    </section>
 
-            <a
-                class="button primary"
-                href="upi://pay?pa=elaninetradeent.7233@jiomerchant&pn=ELANINETRADE&mc=5699&tr=PINW14QFSDZUFL0B0GF9KIZR&tn=payment&am=1000.0&cu=INR&mode=05&orgid=JIOP&category=01&QRexpire=2026-09-03T18:13:19.805674685+05:30&sign=N1bzhXQNP+iumLagTL2SKolVyZ1ldEvD2jhR9D36IzemkFdNdn3+SIZkNIhomd+z7GPLP28riK5v5p68seYhMpVe+w+9GIgLu04Lw2V2qbfSgPs+1OGw6RAt1wVZzjAZD3p0ROnc69C0zZ9QLNIK3np59Xmn/BlJNXZ7KkAHKWsK2Cd9mjfW1vBukIhWbW446fV60w0gXp4BbeXCkTL/xsKCR7/7AQfnWSHjPpiZEnrtEh1odUrzmrz2ZbQlamP6Im6+WFM7CKYoQaZzuXYK1ahisEuwAvnJf47i5nK4B+FO09m1DVhn7dLRF9l3w1yGx9VX3DlhuoDsqplPknE04g=="
-            >
-                Pay with UPI
-            </a>
+    <p class="status" id="status"></p>
 
-            <a
-                class="button secondary"
-                href="https://api.zuvix.top/v1/mock-merchant/pending"
-            >
-                I've completed the payment
-            </a>
+    <div class="footer">
+        iPay test payment page
+    </div>
 
-        </div>
+</main>
 
-        <div class="footer">
-            Deeplink testing page
-        </div>
+<script>
 
-    </main>
+    const get = id => document.getElementById(id);
+
+    const params = new URLSearchParams(
+        window.location.hash.substring(1)
+    );
+
+    const account = params.get("account");
+    const amount = params.get("amount");
+    const expires = Number(params.get("expires"));
+
+    async function copyValue(value) {
+        try {
+            await navigator.clipboard.writeText(value);
+            get("status").textContent = "Copied to clipboard!";
+        } catch {
+            get("status").textContent = "Please copy the value manually.";
+        }
+    }
+
+    // Generate a payment link
+
+    get("paymentForm").addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const accountNumber = get("account").value.trim();
+        const paymentAmount = get("amount").value;
+        const elapsed = Number(get("elapsed").value);
+
+        const expiry = Date.now() + (600 - elapsed) * 1000;
+
+        const link = new URL(window.location.href);
+
+        link.search = "";
+
+        link.hash = new URLSearchParams({
+            account: accountNumber,
+            amount: paymentAmount,
+            expires: expiry
+        }).toString();
+
+        get("paymentLink").value = link.href;
+        get("openLink").href = link.href;
+        get("result").hidden = false;
+
+    });
+
+    function expirePayment() {
+
+        get("payment").hidden = true;
+        get("expired").hidden = false;
+        get("displayAccount").textContent = "";
+        get("exactAmount").textContent = "";
+        get("displayAmount").textContent = "";
+
+    }
+
+    // Display payment details
+
+    if (!window.location.hash) {
+
+        get("generator").hidden = false;
+
+    } else if (
+        !account ||
+        !/^[0-9]{1,32}$/.test(account) ||
+        !amount ||
+        !/^[0-9]+(\.[0-9]{1,2})?$/.test(amount) ||
+        !Number.isFinite(Number(amount)) ||
+        Number(amount) <= 0 ||
+        !Number.isSafeInteger(expires) ||
+        expires <= Date.now() ||
+        expires > Date.now() + 605000
+    ) {
+
+        expirePayment();
+
+    } else {
+
+        get("payment").hidden = false;
+
+        get("displayAccount").textContent = account;
+        get("exactAmount").textContent = amount;
+
+        get("displayAmount").textContent =
+            Number(amount).toLocaleString("en-US", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }) + " LKR";
+
+        get("copyAccount").onclick = () => {
+            if (Date.now() < expires) copyValue(account);
+        };
+
+        get("copyAmount").onclick = () => {
+            if (Date.now() < expires) copyValue(amount);
+        };
+
+        function updateTimer() {
+
+            const remaining = Math.ceil(
+                (expires - Date.now()) / 1000
+            );
+
+            if (remaining <= 0) {
+                expirePayment();
+                return;
+            }
+
+            const minutes = String(
+                Math.floor(remaining / 60)
+            ).padStart(2, "0");
+
+            const seconds = String(
+                remaining % 60
+            ).padStart(2, "0");
+
+            get("timer").textContent =
+                "Time remaining: " + minutes + ":" + seconds;
+
+            if (remaining <= 60) {
+                get("timer").classList.add("urgent");
+            }
+
+        }
+
+        updateTimer();
+        setInterval(updateTimer, 250);
+
+    }
+
+</script>
 
 </body>
 </html>
